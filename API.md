@@ -217,7 +217,7 @@ expect(data).to.be.eql({
 });
 ```
 
-8. 映射带有类型转换
+**8. 映射带有类型转换**
 ```
 // boolean 布尔值 'true' 转化为true 'false'转化为false
 // Boolean 布尔值 对转化后的值强制类型转换 !!(变量)
