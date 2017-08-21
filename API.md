@@ -1,5 +1,15 @@
-### match.parse
+## match 映射
+```
+/**
+ * @description match字段映射转换函数
+ * @params * params {object|Array} 用于转化的数据对象或数组
+ * @params * matchObj {object|Array} 用于转化的规则对象或数组
+ * @params tmpConfig {object} 临时的config配置 只对本次转化有效
+ */
+match.parse(params, matchObj, tmpConfig);
+```
 
+### etc:
 1. 映射普通字段
 ```
 const match = import 'lib-match';
@@ -154,10 +164,32 @@ let data = match.parse(params, {
 });
 ```
 
-### match.config
+## match 注册/修改/删除额外函数
+```
+/**
+ * @description 注册全局函数
+ * @params * fn {Function|Array<Function>} 注册的全局内容，可以是函数或者函数数组
+ * @params * name {string} 注册的函数关键字，用于update remove识别
+ */
+match.register(fn, name);
+
+/**
+ * @description 更新全局函数
+ * @params * fn {Function|Array<Function>} 注册的全局内容，可以是函数或者函数数组
+ * @params * name {string} 更新的函数关键字
+ */
+match.update(fn, name);
+
+/**
+ * @description 删除全局函数
+ * @params * name {string} 删除的函数关键字
+ */
+match.remove(name);
+```
+### etc:
 ```
 // 映射枚举值
-params = {
+let params = {
     type: 1
 };
 
@@ -188,11 +220,56 @@ let format = function (options, id, key, value) {
 
 match.register(format, 'format');
 
-data = match.parse(params, {
+let data = match.parse(params, {
     typeId: '$${{type}}',
     typeName: function (data, format) {
         return format(enumConf.typeOptions, this.typeId, 'id', 'name');
     },
     typeNameAgain: (data, format) => format(enumConf.typeOptions, data.type, 'id', 'name') // es6
 });
+
+// 测试register为一个数组
+match.register([format], 'format');
+data = match.parse(params, {
+    pid: 1,
+    id: function (data, format) {
+        // this 指向自身 data 指向params
+        return data.pid + data.id + this.pid + format.b();
+    }
+});
 ```
+2. update 函数
+```
+// 测试update
+let format = {
+    a: function () {
+        return 11;
+    },
+    b: function () {
+        return 22;
+    }
+};
+match.update(format, 'format');
+
+let data = match.parse(params, {
+    pid: 1,
+    id: function (data, format) {
+        // this 指向自身 data 指向params
+        return data.pid + data.id + this.pid + format.b();
+    }
+});
+```
+3. remove 函数
+```
+// 移除format 抛出异常
+match.remove('format');
+var data = match.parse(params, {
+    pid: 1,
+    id: function (data, format) {
+        // this 指向自身 data 指向params
+        return data.pid + data.id + this.pid + format.b();
+    }
+});
+```
+
+## match 全局config
