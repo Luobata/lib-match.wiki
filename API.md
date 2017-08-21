@@ -1,5 +1,5 @@
 ## match 映射
-```
+
 /**
  * @description match字段映射转换函数
  * @params * params {object|Array} 用于转化的数据对象或数组
@@ -7,7 +7,7 @@
  * @params tmpConfig {object} 临时的config配置 只对本次转化有效
  */
 match.parse(params, matchObj, tmpConfig);
-```
+
 
 ### etc:
 1. 映射普通字段
