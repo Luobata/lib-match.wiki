@@ -164,6 +164,7 @@ let data = match.parse(params, {
 });
 ```
 
+
 ## match 注册/修改/删除额外函数
 ```
 /**
@@ -271,5 +272,6 @@ var data = match.parse(params, {
     }
 });
 ```
+
 
 ## match 全局config
