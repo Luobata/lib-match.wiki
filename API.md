@@ -62,7 +62,9 @@ let params = {
 // 映射带有默认值
 let data = match.parse(params, {
     title: '$${{title}} || 123', // 默认值为number类型 123
-    id: '$${{id}} || "123"' // 默认值为string类型 123
+    id: '$${{id}} || "123"', // 默认值为string类型 123
+    name: '$${{name}} || []', // 默认值为数组类型 数组类型暂时只能空数组
+    value: '$${{value}} || {}', // 默认值为对象类型 数组类型暂时只能空对象
 });
 ```
 
@@ -376,6 +378,8 @@ var data = match.parse(params, {
 
 # match 全局config
 ```
+**请谨慎修改全局config，一旦修改全局生效，建议控制改变全局config的入口，以免多人开发的过程中因为全局config的变化造成的影响**
+
 // 默认config
 let config = {
     filterUndefined: true, // 过滤undefined
