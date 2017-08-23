@@ -377,9 +377,8 @@ var data = match.parse(params, {
 
 
 # match 全局config
-```
 **请谨慎修改全局config，一旦修改全局生效，建议控制改变全局config的入口，以免多人开发的过程中因为全局config的变化造成的影响**
-
+```
 // 默认config
 let config = {
     filterUndefined: true, // 过滤undefined
